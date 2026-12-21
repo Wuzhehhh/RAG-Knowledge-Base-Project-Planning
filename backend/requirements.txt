@@ -1,0 +1,18 @@
+# Web 框架与数据契约
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.12
+
+# 大模型与 API 调用
+openai>=1.55.0
+httpx>=0.27.0
+
+# 文档解析
+pypdf>=5.0.0
+
+# 检索与存储（纯 Python 核心链路）
+chromadb>=0.6.0
+rank-bm25>=0.2.2
+jieba>=0.42.1
