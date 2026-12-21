@@ -103,6 +103,26 @@ class ChromaVectorStore:
         metadatas = data.get("metadatas") or []
         return sorted({m["doc_name"] for m in metadatas if m and "doc_name" in m})
 
+    def get_all_chunks(self, doc_filter: Optional[str] = None) -> list[DocumentChunk]:
+        """读取库中所有（或指定文档的）切片，供 BM25 索引同步构建使用。"""
+        where_clause = {"doc_name": doc_filter} if doc_filter else None
+        data = self.collection.get(where=where_clause, include=["documents", "metadatas"])
+        ids = data.get("ids") or []
+        docs = data.get("documents") or []
+        metas = data.get("metadatas") or []
+
+        chunks: list[DocumentChunk] = []
+        for chunk_id, content, meta in zip(ids, docs, metas):
+            chunks.append(
+                DocumentChunk(
+                    chunk_id=chunk_id,
+                    doc_name=meta["doc_name"],
+                    page=int(meta["page"]),
+                    content=content,
+                )
+            )
+        return chunks
+
     def count(self) -> int:
         """返回库中当前切片总数。"""
         return self.collection.count()
