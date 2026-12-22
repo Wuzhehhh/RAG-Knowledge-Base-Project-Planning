@@ -38,6 +38,18 @@ class ChatRequest(BaseModel):
         description="可选：只检索指定文档（填文件名）；为 None 时查全库",
     )
 
+    model_config = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "query": "入职3年的正式员工有几天年假？",
+                    "top_k": 3,
+                    "doc_filter": None,
+                }
+            ]
+        }
+    }
+
 
 class ChatResponse(BaseModel):
     """问答最终响应（含带角标答案 + 原文溯源列表）。"""
