@@ -1,0 +1,75 @@
+/* DocMind — Apple.com 极简美学 & Bento Grid 设计系统 */
+:root {
+  --apple-bg-white: #ffffff;
+  --apple-bg-gray: #f5f5f7;
+  --apple-bg-glass-light: rgba(251, 251, 253, 0.82);
+  --apple-text-primary: #1d1d1f;
+  --apple-text-secondary: #6e6e73;
+  --apple-text-tertiary: #86868b;
+  --apple-border-light: rgba(0, 0, 0, 0.08);
+
+  --apple-bg-black: #000000;
+  --apple-bg-dark-card: #161617;
+  --apple-text-dark-primary: #f5f5f7;
+  --apple-text-dark-secondary: #a1a1a6;
+
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-soft: rgba(0, 113, 227, 0.1);
+  --apple-green-soft: rgba(52, 199, 89, 0.12);
+  --apple-green-text: #1c7c35;
+  --apple-red-soft: rgba(255, 59, 48, 0.1);
+  --apple-red-text: #d70015;
+
+  --apple-grad-ai: linear-gradient(90deg, #0071e3 0%, #7a5af8 55%, #ec4899 100%);
+
+  --apple-radius-card: 24px;
+  --apple-radius-md: 16px;
+  --apple-radius-pill: 980px;
+  --apple-shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --apple-shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.08);
+  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--apple-bg-gray);
+  color: var(--apple-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 自定义克制滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.26);
+}
