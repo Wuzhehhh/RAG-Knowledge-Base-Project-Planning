@@ -1,0 +1,69 @@
+{
+  "in_domain_results": [
+    {
+      "mode": "纯向量检索 (Baseline)",
+      "total": 16,
+      "hit_at_1": 0.9375,
+      "hit_at_3": 0.9375,
+      "mrr": 0.9375,
+      "hit1_count": 15,
+      "hit3_count": 15,
+      "missed_top1": [
+        "Q02(精确编号)"
+      ]
+    },
+    {
+      "mode": "纯 BM25 检索",
+      "total": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "hit1_count": 16,
+      "hit3_count": 16,
+      "missed_top1": []
+    },
+    {
+      "mode": "RRF 混合融合",
+      "total": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "hit1_count": 16,
+      "hit3_count": 16,
+      "missed_top1": []
+    },
+    {
+      "mode": "混合 + Rerank 精排 (DocMind)",
+      "total": 16,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "hit1_count": 16,
+      "hit3_count": 16,
+      "missed_top1": []
+    }
+  ],
+  "out_of_domain_refusal_accuracy": 1.0,
+  "out_of_domain_details": [
+    {
+      "query": "公司食堂每天中午提供哪些免费菜品？",
+      "max_rerank_score": 0.0027,
+      "refused": true
+    },
+    {
+      "query": "星云科技的年终奖通常是发几个月工资？",
+      "max_rerank_score": 0.0098,
+      "refused": true
+    },
+    {
+      "query": "公司班车早上从地铁站发车的时刻表是什么？",
+      "max_rerank_score": 0.0024,
+      "refused": true
+    },
+    {
+      "query": "公司健身房在几楼，需要提前预约吗？",
+      "max_rerank_score": 0.0006,
+      "refused": true
+    }
+  ]
+}
